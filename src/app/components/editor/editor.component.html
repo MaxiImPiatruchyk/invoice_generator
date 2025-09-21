@@ -1,0 +1,8 @@
+<h2>Edytor faktur</h2>
+<div *ngIf="message()" class="message">{{ message() }}</div>
+<form (ngSubmit)="submit()">
+<app-items-table></app-items-table>
+<div class="buttons">
+  <button class="submit-btn" type="submit">Submit</button>
+</div>
+</form>

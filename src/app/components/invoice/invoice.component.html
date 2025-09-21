@@ -1,0 +1,14 @@
+<h2>Faktury</h2>
+
+<ng-container *ngIf="items$ | async as items">
+  <div *ngIf="items.length === 0">No items</div>
+  <div *ngIf="items.length > 0">
+    <div *ngIf="company$ | async as company">
+      <p><strong>{{ company.name }}</strong></p>
+      <p>{{ company.address }}</p>
+      <p>Phones: {{ company.phones }}</p>
+    </div>
+    <app-items-table [items]="items"></app-items-table>
+    <p><strong>Total: {{ total(items) }}</strong></p>
+  </div>
+</ng-container>

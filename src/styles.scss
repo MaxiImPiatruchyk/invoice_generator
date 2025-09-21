@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+.btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: 2px solid #009879;
+  background-color: white;
+  color: #009879;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #009879;
+  color: white;
+}
+
+.active-btn {
+  background-color: #009879;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+

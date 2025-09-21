@@ -1,0 +1,23 @@
+.message {
+  font-weight: bold;
+  color: red
+}
+
+.submit-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #009879;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+}
+
+.submit-btn:hover {
+  background-color: #fff;
+  color: #009879;
+  border: 2px solid #009879
+}
+

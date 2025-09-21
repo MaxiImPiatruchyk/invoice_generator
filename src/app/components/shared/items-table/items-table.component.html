@@ -1,0 +1,48 @@
+<table class="content-table">
+  <thead>
+  <tr>
+    <th>#</th>
+    <th>Name</th>
+    <th>Count</th>
+    <th>Price</th>
+    <th *ngIf="!items">Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <ng-container *ngIf="!items; else readonlyRows">
+    <tr *ngFor="let ctrl of itemsArray.controls; let i = index; trackBy: trackByIndex">
+      <td>
+       {{ i + 1 }}
+      </td>
+      <td>
+          <input [formControl]="ctrl.controls.name"/>
+          <app-error [control]="ctrl.controls.name" message="Name must be 3–30 characters"></app-error>
+      </td>
+      <td>
+          <input type="number" [formControl]="ctrl.controls.count" onlyInteger/>
+          <app-error [control]="ctrl.controls.count" message="Count must be 1–100"></app-error>
+      </td>
+      <td>
+          <input type="number" [formControl]="ctrl.controls.price" onlyInteger/>
+          <app-error [control]="ctrl.controls.price" message="Price must be 1–1,000,000"></app-error>
+      </td>
+      <td>
+          <button class="btn-delete" type="button" (click)="removeRow(i)">❌</button>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="5">
+        <button class="btn" type="button" (click)="addRow()">➕ Add row</button>
+      </td>
+    </tr>
+  </ng-container>
+  <ng-template #readonlyRows>
+    <tr *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+      <td>{{ i + 1 }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.count }}</td>
+      <td>{{ item.price }}</td>
+    </tr>
+  </ng-template>
+  </tbody>
+</table>
